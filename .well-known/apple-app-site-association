@@ -1,0 +1,13 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["26EFT2X3W5.app.keyx"],
+        "components": [
+          { "/": "/s/*", "comment": "Temporary links" },
+          { "/": "/e/*", "comment": "Emergency contact invitations" }
+        ]
+      }
+    ]
+  }
+}

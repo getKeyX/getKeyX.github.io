@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-Hans" data-lang="zh" data-host="share">
+<head>
+<meta charset="utf-8">
+<!-- 链接的 # 后面有密钥，页面里的脚本读得到：只加载本站资源，不能向外发请求。不要在这个页面加统计、字体等第三方内容 -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>有人通过 KeyX 给你分享了内容 · KeyX</title>
+<meta name="title-zh" content="有人通过 KeyX 给你分享了内容 · KeyX">
+<meta name="title-en" content="Someone shared something with you in KeyX · KeyX">
+<meta name="theme-color" content="#F1EEF9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E0C15" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="KeyX">
+<meta property="og:description" content="有人通过 KeyX 给你分享了内容 · Someone shared something with you in KeyX">
+<meta property="og:image" content="https://getkeyx.github.io/assets/logo.png">
+<link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/assets/favicon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/style.css">
+<script src="/assets/site.js"></script>
+<script src="/assets/link.js"></script>
+<style>
+.link-page { min-height: calc(100vh - 65px); display: grid; place-items: center; padding: 40px 24px 64px; text-align: center; }
+.link-body { max-width: 440px; }
+.link-body .brand-mark { width: 72px; height: 72px; margin: 0 auto 24px; }
+.link-body h1 { font-size: clamp(26px, 5vw, 34px); line-height: 1.3; text-wrap: balance; word-break: keep-all; overflow-wrap: anywhere; }
+.link-body p { margin: 14px 0 0; color: var(--ink-2); text-wrap: pretty; }
+.link-actions { margin-top: 28px; display: grid; gap: 12px; }
+.link-body .link-note { margin-top: 28px; font-size: 14px; color: var(--ink-3); }
+/* 只显示符合当前状态的内容，状态由 link.js 设置 */
+[data-when] { display: none; }
+html[data-state="ready"] [data-when~="ready"],
+html[data-state="broken"] [data-when~="broken"],
+html[data-state="wechat"] [data-when~="wechat"],
+html[data-state="unsupported"] [data-when~="unsupported"] { display: block; }
+html[data-state="ready"] .btn[data-when~="ready"] { display: inline-flex; }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">KeyX</a>
+    <nav class="nav" aria-label="主导航">
+      <button class="lang-toggle" type="button"><span lang="zh-Hans">English</span><span lang="en">中文</span></button>
+    </nav>
+  </div>
+</header>
+
+<main class="link-page">
+  <div class="link-body">
+    <img class="brand-mark" src="/assets/logo.png" width="72" height="72" alt="">
+    <h1><span lang="zh-Hans">有人通过 KeyX 给你分享了内容</span><span lang="en">Someone shared something with you in KeyX</span></h1>
+
+    <div data-when="ready">
+      <p><span lang="zh-Hans">内容经过加密，用 iPhone、iPad 或 Mac 上的 KeyX 打开就能查看。不用注册，也不用付费。</span><span lang="en">It's encrypted. Open it with KeyX on your iPhone, iPad or Mac. No account or payment needed.</span></p>
+    </div>
+    <div data-when="broken">
+      <p><span lang="zh-Hans">这个链接不完整，可能是转发时丢了一截。请让对方重新发一次，点开完整的链接。</span><span lang="en">This link is incomplete. Part of it may have been lost along the way. Ask the sender to share it again and open the full link.</span></p>
+    </div>
+    <div data-when="wechat">
+      <p><span lang="zh-Hans">微信里不能直接打开 KeyX。请点右上角的「…」，选择用浏览器打开。</span><span lang="en">KeyX can't be opened from WeChat. Tap “…” in the top-right corner and open this page in your browser.</span></p>
+    </div>
+    <div data-when="unsupported">
+      <p><span lang="zh-Hans">KeyX 只支持 iPhone、iPad 和 Mac。请在这些设备上打开这条链接。</span><span lang="en">KeyX is available on iPhone, iPad and Mac. Open this link on one of those devices.</span></p>
+    </div>
+
+    <div class="link-actions">
+      <a class="btn btn-primary" id="open-in-app" data-when="ready"><span lang="zh-Hans">在 KeyX 中打开</span><span lang="en">Open in KeyX</span></a>
+      <a class="btn btn-quiet" data-when="ready" href="https://apps.apple.com/app/id6819611954"><span lang="zh-Hans">去 App Store 下载 KeyX</span><span lang="en">Get KeyX on the App Store</span></a>
+    </div>
+
+    <p class="link-note" data-when="ready"><span lang="zh-Hans">装好 KeyX 后，回到这里点「在 KeyX 中打开」，或再点一次收到的链接。链接到期后就不能查看了。这个网页看不到分享的内容。</span><span lang="en">After installing KeyX, come back here and choose Open in KeyX, or open the link you received again. The link stops working when it expires. This page can't see what was shared.</span></p>
+    <noscript><p>请打开 JavaScript 后重新加载。<br>Turn on JavaScript and reload this page.</p></noscript>
+  </div>
+</main>
+
+</body>
+</html>
